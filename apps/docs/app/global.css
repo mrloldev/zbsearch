@@ -2,11 +2,255 @@
 @import 'fumadocs-ui/css/neutral.css';
 @import 'fumadocs-ui/css/preset.css';
 
+@theme {
+  --font-sans: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+
+  /* Strong ease-out — snappy UI feedback (buttons, cards, hovers) */
+  --ease-snap: cubic-bezier(0.23, 1, 0.32, 1);
+  /* Strong ease-in-out — on-screen movement */
+  --ease-swift: cubic-bezier(0.77, 0, 0.175, 1);
+  --color-brand-red: #e63946;
+  --color-brand-off-white: #f5f3f0;
+  --color-brand-charcoal: #0d0d0d;
+  --color-brand-gray: #7a7a7a;
+
+  --color-fd-background: #f5f3f0;
+  --color-fd-foreground: #0d0d0d;
+  --color-fd-muted-foreground: #7a7a7a;
+  --color-fd-card: #ffffff;
+  --color-fd-card-foreground: #0d0d0d;
+  --color-fd-popover: #ffffff;
+  --color-fd-popover-foreground: #0d0d0d;
+  --color-fd-muted: #ebe8e4;
+  --color-fd-secondary: #ebe8e4;
+  --color-fd-secondary-foreground: #0d0d0d;
+  --color-fd-border: color-mix(in oklab, #7a7a7a 22%, transparent);
+  --color-fd-primary: #e63946;
+  --color-fd-primary-foreground: #f5f3f0;
+  --color-fd-accent: color-mix(in oklab, #e63946 8%, #f5f3f0);
+  --color-fd-accent-foreground: #0d0d0d;
+  --color-fd-ring: #e63946;
+}
+
+.dark {
+  --color-fd-background: #0d0d0d;
+  --color-fd-foreground: #f5f3f0;
+  --color-fd-muted-foreground: #7a7a7a;
+  --color-fd-card: #141414;
+  --color-fd-card-foreground: #f5f3f0;
+  --color-fd-popover: #141414;
+  --color-fd-popover-foreground: #f5f3f0;
+  --color-fd-muted: #1a1a1a;
+  --color-fd-secondary: #1a1a1a;
+  --color-fd-secondary-foreground: #f5f3f0;
+  --color-fd-border: color-mix(in oklab, #7a7a7a 24%, transparent);
+  --color-fd-primary: #e63946;
+  --color-fd-primary-foreground: #f5f3f0;
+  --color-fd-accent: color-mix(in oklab, #e63946 12%, #0d0d0d);
+  --color-fd-accent-foreground: #f5f3f0;
+  --color-fd-ring: #e63946;
+}
+
 html {
   scrollbar-gutter: stable;
+}
+
+body {
+  font-family: var(--font-sans);
+}
+
+pre,
+code,
+kbd,
+samp,
+.font-mono,
+[data-rehype-pretty-code-figure] code {
+  font-family: var(--font-mono);
+}
+
+/* Scope page transitions to the docs article so nav/sidebar stay static. */
+#nd-page {
+  view-transition-name: docs-content;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Root swaps instantly — no cross-fade dip (flash), no chrome movement. */
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+
+  ::view-transition-old(docs-content) {
+    animation: none;
+    opacity: 0;
+  }
+
+  ::view-transition-new(docs-content) {
+    animation: page-fade-in 200ms var(--ease-snap) both;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-rise {
+    opacity: 0;
+    animation: hero-rise 480ms var(--ease-snap) forwards;
+    animation-delay: calc(var(--rise, 0) * 70ms);
+  }
+}
+
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Opacity only — moving the root snapshot makes shared chrome (nav,
+   sidebar) visibly dip on every navigation. */
+@keyframes page-fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* Bars sweep in when a benchmark tab mounts */
+@media (prefers-reduced-motion: no-preference) {
+  .bench-bar {
+    animation: bench-reveal 550ms var(--ease-snap) both;
+  }
+
+  .bench-panel {
+    animation: bench-panel-in 200ms var(--ease-snap) both;
+  }
+}
+
+@keyframes bench-reveal {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+/* Bento cards spawn as they scroll into view (attrs set by JS; no-JS stays visible) */
+@media (prefers-reduced-motion: no-preference) {
+  [data-bento][data-reveal]:not([data-inview]) {
+    opacity: 0;
+  }
+
+  [data-bento][data-inview] {
+    animation: bento-in 550ms var(--ease-snap) both;
+    animation-delay: calc(var(--i, 0) * 80ms);
+  }
+}
+
+@keyframes bento-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes bench-panel-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* Faint blueprint grid behind marketing sections */
+.section-grid {
+  background-image:
+    linear-gradient(color-mix(in oklab, var(--color-fd-muted-foreground) 7%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in oklab, var(--color-fd-muted-foreground) 7%, transparent) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 90% 85% at 50% 50%, black 55%, transparent 100%);
+}
+
+#nd-page {
+  position: relative;
+  isolation: isolate;
+}
+
+#nd-page::before {
+  content: '';
+  position: absolute;
+  top: -2rem;
+  left: 50%;
+  z-index: -1;
+  height: 420px;
+  width: min(900px, 100%);
+  transform: translateX(-50%);
+  border-radius: 9999px;
+  background: color-mix(in oklab, var(--color-fd-primary) 10%, transparent);
+  filter: blur(72px);
+  pointer-events: none;
 }
 
 html > body[data-scroll-locked] {
   margin-right: 0px !important;
   --removed-body-scroll-bar-size: 0px !important;
+}
+
+#nd-sidebar .overscroll-contain {
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+}
+
+#nd-sidebar .overscroll-contain::-webkit-scrollbar {
+  width: 6px;
+}
+
+#nd-sidebar .overscroll-contain::-webkit-scrollbar-thumb {
+  border-radius: 9999px;
+  background: color-mix(in oklab, var(--color-fd-muted-foreground) 25%, transparent);
+}
+
+#nd-sidebar [data-active='true'] {
+  font-weight: 500;
+  color: var(--color-brand-red);
+}
+
+#nd-docs-layout .flex.flex-row.items-end.gap-6.overflow-auto {
+  grid-area: header !important;
+  align-self: end;
+  height: auto !important;
+  gap: 1.5rem;
+  padding-inline: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  #nd-docs-layout {
+    grid-template:
+      'sidebar header toc'
+      'sidebar toc-popover toc'
+      'sidebar main toc' 1fr / var(--fd-sidebar-col) minmax(0, 1fr) var(--fd-toc-width) !important;
+  }
+}
+
+@media (min-width: 80rem) {
+  #nd-docs-layout .flex.flex-row.items-end.gap-6.overflow-auto {
+    padding-inline: 2rem;
+  }
 }

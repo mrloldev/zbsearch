@@ -1,3 +1,4 @@
 {
-	"pages": ["index", "using-chinese-with-zbsearch", "using-japanese-with-zbsearch"]
+  "title": "Supported Languages",
+  "pages": ["index", "using-chinese-with-zbsearch", "using-japanese-with-zbsearch"]
 }

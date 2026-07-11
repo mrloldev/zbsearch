@@ -8,7 +8,7 @@ export function CloudflareIcon(props: ImgHTMLAttributes<HTMLImageElement>) {
       src="/icons/cloudflare.svg"
       alt=""
       aria-hidden
-      className={className ?? 'size-full object-contain'}
+      className={className ?? 'size-4 shrink-0 object-contain'}
       {...rest}
     />
   );

@@ -12,6 +12,9 @@ allowBuilds:
 enablePrePostScripts: true
 
 minimumReleaseAgeExclude:
+  - '@aws-sdk/client-s3@3.1084.0'
+  - 'miniflare@4.20260708.1'
+  - 'wrangler@4.110.0'
   - '@typescript/typescript-aix-ppc64@7.0.2'
   - '@typescript/typescript-darwin-arm64@7.0.2'
   - '@typescript/typescript-darwin-x64@7.0.2'
