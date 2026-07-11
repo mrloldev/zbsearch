@@ -6,6 +6,7 @@
   "type": "module",
   "scripts": {
     "benchmark": "node index.js",
+    "benchmark:alternatives": "node alternatives.js",
     "benchmark:algorithms": "node algorithms.js",
     "benchmark:bkd": "node bkd.js",
     "benchmark:avl": "node avl.js",
@@ -20,6 +21,9 @@
   "license": "ISC",
   "dependencies": {
     "@orama/orama": "^3.1.18",
+    "flexsearch": "^0.8.212",
+    "lunr": "^2.3.9",
+    "minisearch": "^7.2.0",
     "zbsearch": "file:../packages/zbsearch",
     "@zbsearch/stopwords": "file:../packages/stopwords",
     "@zbsearch/plugin-pt15": "file:../packages/plugin-pt15",
